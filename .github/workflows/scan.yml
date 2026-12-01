@@ -7,7 +7,18 @@ name: Scan exoplanetes (multi-secteurs, telechargement auto)
 # Pour changer la plage de secteurs scannés, modifie uniquement la
 # ligne "seq 1 108" dans le job generer-plage.
 on:
+  # Relance automatique chaque lundi : le scan reprend là où il s'était
+  # arrêté (les étoiles déjà traitées sont sautées). Quand tout est fini,
+  # les jobs se terminent en quelques minutes sans rien changer.
+  schedule:
+    - cron: "23 2 * * 1"
   workflow_dispatch:
+
+# Jamais deux scans en même temps : un lancement programmé attend que le
+# précédent soit terminé.
+concurrency:
+  group: scan-exoplanetes
+  cancel-in-progress: false
 
 permissions:
   contents: write

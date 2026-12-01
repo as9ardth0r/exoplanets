@@ -52,7 +52,7 @@ def analyser_cible(target, mission="Kepler", period_min=0.5, period_max=20,
 
     # Nettoyage : recollage de toutes les observations, aplanissement
     # de la tendance longue, retrait des valeurs aberrantes
-    lc = lc_collection.stitch().flatten(window_length=901).remove_outliers()
+    lc = lc_collection.stitch().flatten(window_length=901).remove_outliers(sigma_lower=float("inf"), sigma_upper=4)  # seulement vers le haut : garder le fond des transits
 
     # Recherche BLS sur la grille de périodes demandée
     period_grid = np.linspace(period_min, period_max, n_periods)

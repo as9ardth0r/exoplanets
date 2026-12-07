@@ -37,6 +37,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 warnings.filterwarnings("ignore")
+# Importer astroquery et lightkurve AVANT de toucher à leurs loggers :
+# depuis astroquery 0.4.12, un logger "astroquery" créé avant l'import
+# fait planter la bibliothèque ('Logger' object has no attribute '_set_defaults').
+import astroquery  # noqa: E402,F401
+import lightkurve  # noqa: E402,F401
 logging.getLogger("lightkurve").setLevel(logging.ERROR)
 logging.getLogger("astroquery").setLevel(logging.ERROR)
 
